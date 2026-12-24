@@ -60,7 +60,7 @@ footer{background:var(--plum);color:#fff;padding-bottom:92px}.strip{display:flex
 <section class="two" id="services"><div><h2>For people</h2><ul><li>Outstation trips, one way or return</li><li>Family and group travel</li><li>Temple and pilgrimage trips</li><li>Weddings and functions</li><li>Daily staff transport</li></ul></div><div><h2>For goods</h2><ul><li>Full-vehicle goods transport</li><li>Shop and factory deliveries</li><li>Stock movement between branches</li><li>Office and house shifting</li></ul></div></section>
 <section class="band" id="how"><h2>How a booking works</h2><ol class="steps"><li><span class="num">1</span><b>Send the route</b>Where from, where to, when, and how many people or how much load.</li><li><span class="num">2</span><b>Get vehicle and price</b>We reply on WhatsApp with the vehicle and what the price includes.</li><li><span class="num">3</span><b>Confirm</b>You approve. We send the vehicle and driver details.</li><li><span class="num">4</span><b>Travel or load</b>You have one number to call until the trip is over.</li></ol></section>
 <section class="band" id="contact"><div><h2>Need a regular vehicle?</h2><p>Every enquiry is read first. We then reply with questions or a quotation on WhatsApp or email.</p>
-<dl><div><dt>Phone and WhatsApp</dt><dd><a href="tel:+917487848585">74878 48585</a></dd></div><div><dt>Email</dt><dd><a href="mailto:info@hemak.in">info@hemak.in</a></dd></div><div><dt>Office</dt><dd>Ahmedabad, Gujarat</dd></div></dl></div>
+<dl><div><dt>Phone and WhatsApp</dt><dd><a href="tel:+917487848585">74878 48585</a></dd></div><div><dt>Email</dt><dd><a href="mailto:roadways@hemak.in">roadways@hemak.in</a></dd></div><div><dt>Office</dt><dd>Ahmedabad, Gujarat</dd></div></dl></div>
 <form id="form" novalidate><label for="name">Your name<input id="name" autocomplete="name"></label><label for="mobile">Mobile number<input id="mobile" type="tel" inputmode="tel" autocomplete="tel"></label>
 <label for="dept">What is it about?<select id="dept"><option>Outstation trip</option><option>Staff transport</option><option>Goods transport</option><option>House or office shifting</option><option>Something else</option></select></label><label for="need">What do you need?<textarea id="need"></textarea></label>
 <div class="err" id="err" role="alert"></div><button class="btn" type="submit">Prepare my enquiry</button></form>
@@ -76,7 +76,7 @@ const n=$('name').value.trim(),m=$('mobile').value.trim(),w=$('need').value.trim
 const bad=!n?['name','Enter your name.']:d.length<10||d.length>13?['mobile','Enter a mobile number with at least 10 digits.']:!w?['need','Write a line about what you need.']:null;
 $('err').textContent=bad?bad[1]:'';if(bad){$(bad[0]).focus();return}
 const t=`Enquiry for ${SITE}: ${$('dept').value}\nName: ${n}\nMobile: ${m}\n\n${w}`;
-$('msg').textContent=t;$('swa').href=wa(t);$('sem').href='mailto:info@hemak.in?subject='+encodeURIComponent('Enquiry for '+SITE)+'&body='+encodeURIComponent(t);
+$('msg').textContent=t;$('swa').href=wa(t);$('sem').href='mailto:roadways@hemak.in?subject='+encodeURIComponent('Enquiry for '+SITE)+'&body='+encodeURIComponent(t);
 $('form').hidden=true;$('done').hidden=false;$('done').focus()};
 $('edit').onclick=()=>{$('done').hidden=true;$('form').hidden=false;$('name').focus()};
 }</script>
