@@ -62,7 +62,7 @@ dl{margin:32px 0 0;display:grid;gap:16px}dt{color:#e6cfe9}dd{margin:0;font:800 3
 <section class="band" id="contact"><div><h2>Need a regular vehicle?</h2><p>Every enquiry is read first. We then reply with questions or a quotation on WhatsApp or email.</p>
 <dl><div><dt>Phone and WhatsApp</dt><dd><a href="tel:+917487848585">+91 7487 848585</a></dd></div><div><dt>Email</dt><dd><a href="mailto:roadways@hemak.in">roadways@hemak.in</a></dd></div><div><dt>Office</dt><dd>Ahmedabad, Gujarat</dd></div></dl></div>
 <form id="form" novalidate><label for="name">Your name<input id="name" autocomplete="name"></label><label for="mobile">Mobile number<input id="mobile" type="tel" inputmode="tel" autocomplete="tel"></label>
-<label for="email">Email (optional)<input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></label>
+<label for="email">Email<input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="150"></label>
 <label for="dept">What is it about?<select id="dept"><option>Airport pick-up or drop</option><option>Corporate or employee cabs</option><option>Outstation cab</option><option>Hourly package</option><option>Goods transport</option><option>Something else</option></select></label><label for="need">What do you need?<textarea id="need"></textarea></label>
 <p style="font-size:15px;margin:0">We save these details so that we can reply to your enquiry.</p><div class="err" id="err" role="alert"></div><button class="btn" type="submit" id="send">Send enquiry</button></form>
 <div id="done" hidden tabindex="-1"><h3 id="dt"></h3><p id="dp"></p><div id="msg"></div><div class="acts"><a class="btn" id="swa">Send on WhatsApp</a><a class="btn line" id="sem">Send by email</a></div><div><button class="btn line" id="edit" type="button">Change details</button></div></div></section>
@@ -74,7 +74,7 @@ const $=i=>document.getElementById(i),WA='https://wa.me/917487848585?text=',wa=t
 new IntersectionObserver(e=>$('wa').classList.toggle('off',e[0].isIntersecting)).observe(document.querySelector('.hero'));
 $('form').onsubmit=async e=>{e.preventDefault();if($('send').disabled)return;
 const n=$('name').value.trim(),m=$('mobile').value.trim(),w=$('need').value.trim(),ml=$('email').value.trim(),d=m.replace(/\D/g,'');
-const bad=!n?['name','Enter your name.']:d.length<10||d.length>13?['mobile','Enter a mobile number with at least 10 digits.']:ml&&!/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']+$/.test(ml)?['email','Check the email address, or leave it empty.']:!w?['need','Write a line about what you need.']:null;
+const bad=!n?['name','Enter your name.']:d.length<10||d.length>13?['mobile','Enter a mobile number with at least 10 digits.']:!/^[^\s@,;<>"']+@[^\s@,;<>"']+\.[^\s@,;<>"']+$/.test(ml)?['email',ml?'Check the email address.':'Enter your email address.']:!w?['need','Write a line about what you need.']:null;
 $('err').textContent=bad?bad[1]:'';if(bad){$(bad[0]).focus();return}
 const t=`Enquiry for ${SITE}: ${$('dept').value}\nName: ${n}\nMobile: ${m}${ml?'\nEmail: '+ml:''}\n\n${w}`;
 $('msg').textContent=t;$('swa').href=wa(t);$('sem').href='mailto:roadways@hemak.in?subject='+encodeURIComponent('Enquiry for '+SITE)+'&body='+encodeURIComponent(t);
